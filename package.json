@@ -10,7 +10,7 @@
 		"autocomplete"
 	],
 	"type": "module",
-	"license": "MIT",
+	"license": "AGPL-3.0-only",
 	"author": "LUKS-dev0",
 	"repository": {
 		"type": "git",

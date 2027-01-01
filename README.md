@@ -183,4 +183,4 @@ directory (pi resolves symlinks).
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+AGPL-3.0-only — see [LICENSE](./LICENSE). Copyright © 2027 LUKS-dev0.
