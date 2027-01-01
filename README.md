@@ -5,24 +5,32 @@ A [pi](https://pi.dev) extension that drafts possible **next prompts** for you.
 After a turn settles, it asks a model for a few plausible next user messages
 based on the conversation and shows them in a questionnaire-style picker:
 
-| Key | Action |
-| --- | --- |
-| `Enter` | send the selected suggestion immediately |
-| `Ctrl+Enter` | fill the editor with it so you can edit before sending |
+| Key               | Action                                                                |
+| ----------------- | --------------------------------------------------------------------- |
+| `Enter`           | send the selected suggestion immediately                              |
+| `Ctrl+Enter`      | fill the editor with it so you can edit before sending                |
 | `Type something.` | inline input — type a custom reply (Enter sends, Shift+Enter newline) |
-| `↑` / `↓` | move between suggestions |
-| `Esc` | dismiss (also cancels generation while it runs) |
+| `↑` / `↓`         | move between suggestions                                              |
+| `Esc`             | dismiss (also cancels generation while it runs)                       |
 
 The picker uses the same look as `@juicesharp/rpiv-ask-user-question` /
 pi's built-in question example.
 
 ## Install
 
+From npm:
+
 ```bash
 pi install npm:pi-prompt-suggest
 ```
 
-Or load it locally without installing:
+Straight from GitHub (no npm publish needed):
+
+```bash
+pi install git:github.com/LUKS-dev0/pi-prompt-suggest
+```
+
+Or load a local checkout without installing:
 
 ```bash
 pi install ./pi-prompt-suggest
@@ -36,17 +44,17 @@ Built for pi 1.8's extension API. It only uses the host-provided packages
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `/suggest-toggle` | turn auto-suggest after each turn on/off |
-| `/suggest-model` | pick the generator model: type-to-search list; **Tab** switches between the session's `enabledModels` scope and all available models |
-| `/suggest-model <query>` | exact `provider/id`, `dynamic`, or a fuzzy search (1 match applies directly, several open the picker pre-filtered) |
-| `/suggest-thinking [level]` | thinking level for generation: `off`, `minimal`, `low` (default), `medium`, `high`, `xhigh`, `max` |
-| `/suggest-context [full \| window [n]]` | context mode (see below) |
-| `/suggest-detail [messages \| tools \| thinking]` | what counts in window mode |
-| `/suggest-max [n]` | how many suggestions to generate (1–10, default 3) |
-| `/suggest-sentences [n]` | sentence cap per suggestion (1–30, default 5) |
-| `/suggest-now` | show suggestions for the current conversation right now |
+| Command                                           | Description                                                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `/suggest-toggle`                                 | turn auto-suggest after each turn on/off                                                                                             |
+| `/suggest-model`                                  | pick the generator model: type-to-search list; **Tab** switches between the session's `enabledModels` scope and all available models |
+| `/suggest-model <query>`                          | exact `provider/id`, `dynamic`, or a fuzzy search (1 match applies directly, several open the picker pre-filtered)                   |
+| `/suggest-thinking [level]`                       | thinking level for generation: `off`, `minimal`, `low` (default), `medium`, `high`, `xhigh`, `max`                                   |
+| `/suggest-context [full \| window [n]]`           | context mode (see below)                                                                                                             |
+| `/suggest-detail [messages \| tools \| thinking]` | what counts in window mode                                                                                                           |
+| `/suggest-max [n]`                                | how many suggestions to generate (1–10, default 3)                                                                                   |
+| `/suggest-sentences [n]`                          | sentence cap per suggestion (1–30, default 5)                                                                                        |
+| `/suggest-now`                                    | show suggestions for the current conversation right now                                                                              |
 
 ## Settings
 
@@ -56,28 +64,28 @@ Stored in `<agent dir>/prompt-suggest.json` where the agent dir is
 
 ```json
 {
-	"enabled": true,
-	"mode": "dynamic",
-	"thinking": "low",
-	"context": "full",
-	"windowSize": 6,
-	"windowDetail": "messages",
-	"maxSuggestions": 3,
-	"maxSentences": 5
+  "enabled": true,
+  "mode": "dynamic",
+  "thinking": "low",
+  "context": "full",
+  "windowSize": 6,
+  "windowDetail": "messages",
+  "maxSuggestions": 3,
+  "maxSentences": 5
 }
 ```
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `enabled` | `true` | auto-suggest after each settled turn |
-| `mode` | `"dynamic"` | generator model: `"dynamic"` (currently active session model) or `"static"` |
-| `staticModel` | — | `"provider/id"` used when `mode` is `"static"` |
-| `thinking` | `"low"` | reasoning level for generation (`"off"` disables it) |
-| `context` | `"full"` | `"full"` or `"window"` (see below) |
-| `windowSize` | `6` | counted items kept in `window` mode |
-| `windowDetail` | `"messages"` | what counts/is included in `window` mode |
-| `maxSuggestions` | `3` | number of suggestions asked for and kept (1–10) |
-| `maxSentences` | `5` | sentence cap per suggestion (1–30) |
+| Key              | Default      | Meaning                                                                     |
+| ---------------- | ------------ | --------------------------------------------------------------------------- |
+| `enabled`        | `true`       | auto-suggest after each settled turn                                        |
+| `mode`           | `"dynamic"`  | generator model: `"dynamic"` (currently active session model) or `"static"` |
+| `staticModel`    | —            | `"provider/id"` used when `mode` is `"static"`                              |
+| `thinking`       | `"low"`      | reasoning level for generation (`"off"` disables it)                        |
+| `context`        | `"full"`     | `"full"` or `"window"` (see below)                                          |
+| `windowSize`     | `6`          | counted items kept in `window` mode                                         |
+| `windowDetail`   | `"messages"` | what counts/is included in `window` mode                                    |
+| `maxSuggestions` | `3`          | number of suggestions asked for and kept (1–10)                             |
+| `maxSentences`   | `5`          | sentence cap per suggestion (1–30)                                          |
 
 ## Context modes
 
@@ -108,11 +116,11 @@ for the prompt.
 Rebuilds a small standalone prompt from the last N **counted** items of the
 loaded conversation (oldest first):
 
-| `windowDetail` | included / counted |
-| --- | --- |
-| `messages` | user text + **final** assistant replies. An assistant message that calls tools is mid-round and is neither included nor counted — one user↔assistant exchange counts as 2 items. |
-| `tools` | adds assistant tool calls and tool-result messages; each counts as one item |
-| `thinking` | adds the model's thinking blocks to those assistant messages |
+| `windowDetail` | included / counted                                                                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `messages`     | user text + **final** assistant replies. An assistant message that calls tools is mid-round and is neither included nor counted — one user↔assistant exchange counts as 2 items. |
+| `tools`        | adds assistant tool calls and tool-result messages; each counts as one item                                                                                                      |
+| `thinking`     | adds the model's thinking blocks to those assistant messages                                                                                                                     |
 
 Truncation: user text 1000 chars, assistant/tool text 2000 chars, tool call
 arguments 400 chars.
@@ -122,10 +130,10 @@ arguments 400 chars.
 The generator prompts are editable files in `<agent dir>/prompt-suggest/`,
 read fresh on **every** generation — edits apply immediately, no reload:
 
-| File | Used as |
-| --- | --- |
-| `prompt-window.md` | system prompt for `window` context mode |
-| `prompt-full.md` | trailing instruction for `full` context mode |
+| File               | Used as                                                     |
+| ------------------ | ----------------------------------------------------------- |
+| `prompt-window.md` | system prompt for `window` context mode                     |
+| `prompt-full.md`   | trailing instruction for `full` context mode                |
 | `prompt-custom.md` | appended to whichever of the two is used (empty by default) |
 
 - Missing files are seeded from the built-in defaults on load; existing files
